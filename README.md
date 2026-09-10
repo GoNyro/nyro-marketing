@@ -31,13 +31,14 @@ pnpm typecheck  # tsc --noEmit
 
 - `NEXT_PUBLIC_SITE_URL` — canonical marketing origin. Defaults to
   `https://gonyro.com`. Set on the host.
-- `NEXT_PUBLIC_GA_ID` — GA4 measurement ID (production scope only).
+- `NEXT_PUBLIC_GA_ID` — optional GA4 override. Vercel production deploys load
+  the measurement ID committed in `lib/analytics.ts`; leave this unset.
 - `NEXT_PUBLIC_HUBSPOT_PORTAL_ID` — HubSpot tracking + cookie banner.
 - `NEXT_PUBLIC_BOOKING_URL` — overrides the primary CTA destination
   (defaults to `mailto:hello@gonyro.com`).
 
-All measurement is env-gated: with nothing set, the site runs clean for local
-dev and previews.
+All measurement is gated to production: local dev and preview deploys run
+clean.
 
 ## Domains
 

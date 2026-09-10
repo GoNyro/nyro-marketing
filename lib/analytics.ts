@@ -1,17 +1,26 @@
 /*
- * Measurement configuration, in one place. Every third party is env-gated, so
- * the site ships and runs correctly with none of these set - which is what we
- * want for local dev and preview deploys, where production data shouldn't be
- * polluted.
+ * Measurement configuration, in one place. Every third party is gated to
+ * production, so local dev and preview deploys run clean - production data
+ * shouldn't be polluted.
  *
- * Set these in the Vercel project, PRODUCTION scope only:
- *   NEXT_PUBLIC_GA_ID              G-XXXXXXXXXX   GA4 measurement ID
+ * GA4: the measurement ID isn't a secret (it ships in every page's HTML), so
+ * it's committed here and switched on only for Vercel production deploys
+ * (VERCEL_ENV is set by Vercel at build and run time). NEXT_PUBLIC_GA_ID, if
+ * set, overrides it - e.g. to point a build at a test property.
+ *
+ * Set in the Vercel project, PRODUCTION scope only:
  *   NEXT_PUBLIC_HUBSPOT_PORTAL_ID  1234567        HubSpot Hub ID
  *
  * Vercel Analytics / Speed Insights need no ID - they bind to the project and
  * are cookieless, so they run everywhere with no consent gate.
  */
-export const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+const GA_PRODUCTION_ID = "G-LNBJPLCYXX";
+
+// `||`, not `??`: an empty NEXT_PUBLIC_GA_ID (copied from .env.example) must
+// not silently switch production tracking off.
+export const GA_ID =
+  process.env.NEXT_PUBLIC_GA_ID ||
+  (process.env.VERCEL_ENV === "production" ? GA_PRODUCTION_ID : undefined);
 export const HUBSPOT_PORTAL_ID = process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID;
 
 /**
