@@ -23,16 +23,18 @@ export function HomeHero() {
       <Container className="relative pt-16 md:pt-24">
         <div className="max-w-3xl">
           <h1 className="display-hero text-balance text-surface-dark-foreground">
-            Quote, make and sell benchtops on one platform
+            Your customers quote themselves. Priced on the sheet it really
+            uses.
           </h1>
           <p
             data-speakable
             className="mt-6 max-w-xl text-base leading-relaxed text-surface-dark-foreground/65"
           >
-            Nyro gives fabricators a portal where customers quote themselves,
-            runs the factory from quote to delivery, and lets retailers quote
-            in store into any fabricator on the platform. Three products, one
-            place, and every job entered once.
+            Nyro nests every benchtop the moment it&apos;s drawn and prices it
+            from your rules, so your customers get a real number in seconds
+            and your estimator reviews instead of re-typing. Then it runs the
+            job from the factory floor to the invoice, and lets retailers
+            quote in store into any fabricator on Nyro.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <BookCta variant="inverse" />

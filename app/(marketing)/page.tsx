@@ -1,4 +1,4 @@
-import { ArrowLeftRight, PencilRuler, Store } from "lucide-react";
+import { MessagesSquare, PencilRuler, Repeat2 } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, faqPageSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
@@ -7,6 +7,9 @@ import { HomeHero } from "@/components/marketing/sections/HomeHero";
 import { FeatureRows, type FeatureRow } from "@/components/marketing/sections/FeatureRows";
 import { ProductStack } from "@/components/marketing/sections/ProductStack";
 import { SlimCta } from "@/components/marketing/sections/SlimCta";
+import { YieldProof } from "@/components/marketing/sections/YieldProof";
+import { Comparison } from "@/components/marketing/sections/Comparison";
+import { Integrations } from "@/components/marketing/sections/Integrations";
 import Image from "next/image";
 import {
   Faq,
@@ -34,21 +37,21 @@ const WHY_ROWS: FeatureRow[] = [
     ],
   },
   {
-    icon: ArrowLeftRight,
-    title: "Entered once.\nNever re-typed.",
-    lead: "The drawing on the quote is the drawing the factory cuts.",
+    icon: Repeat2,
+    title: "One quote, passed\nbetween you and them.",
+    lead: "Customer starts it, your team finishes it, or the other way round.",
     body: [
-      "The shape a customer draws is the shape that gets approved, ordered and made. On the Customer Portal it hands over as machine-ready files to the system you already run. On the Fabrication Platform it goes straight to your machines.",
-      "Nothing is re-drawn between systems, so revisions are one change to one job and remakes from transcription go away.",
+      "A customer drafts the job and sends it to you for review. Your estimator takes it over, fixes the seam, sends it back priced, and the customer approves. Or you start it and hand it to them to tweak. Nyro always knows who holds the quote: whoever holds it edits, everyone else reviews.",
+      "Nobody re-keys a customer's sketch, nobody emails a PDF back and forth, and nobody converts anything. Approval makes the order, with the price locked.",
     ],
   },
   {
-    icon: Store,
-    title: "Start small.\nGrow without moving.",
-    lead: "Begin with the portal. Switch on the factory when you're ready.",
+    icon: MessagesSquare,
+    title: "Every conversation\non the job.",
+    lead: "No more WhatsApp groups, lost email chains or \"who said that?\"",
     body: [
-      "Fabricators start with the Customer Portal and switch on the full Fabrication Platform when they want production on Nyro too. Your catalog, customers, quotes and orders stay exactly where they are.",
-      "Retailers plug into the same fabricators, so every fabricator on Nyro is a fabricator retailers can quote into.",
+      "Every quote and order has its own conversation, carried from the first sketch to the delivery truck. Customers reply from their own inbox and the reply lands in the job. Staff talk privately in internal notes the customer never sees. Drawing, seam, colour and site-ready sign-offs are one click from the app or the email, recorded with name, time and version.",
+      "A \"waiting on us\" view shows every customer message still unanswered and for how long, so nothing sits.",
     ],
   },
 ];
@@ -77,6 +80,14 @@ const FAQS: FaqItem[] = [
   {
     q: "Can my customers see my costs, or each other's prices?",
     a: "No. Each customer sees only the catalog you share with them, at their own price level. A retailer never sees another retailer's margin, and a fabricator never sees what a retailer charges the homeowner. Every business on Nyro has its own private account.",
+  },
+  {
+    q: "How is Nyro different from other benchtop software?",
+    a: "Most benchtop offices run a stack: a quoting tool, a separate layout tool, a scheduling board, spreadsheets, an inbox and a WhatsApp group, with someone re-typing the job between them. Nyro is one system. Customers draw and price their own jobs, every quote is nested on your real sheets as it's drawn, customer and staff hand the same quote back and forth, every conversation and approval lives on the job, and the drawing on the quote is the drawing your machine cuts.",
+  },
+  {
+    q: "What does Nyro connect to?",
+    a: "Your accounting software for invoices and payments, email that works with any inbox (replies land in the job) and text messages, kitchen design software for jobs your customers have already drawn, your CNC machines for programs, your existing production software if you keep it, material suppliers for ranges and prices, freight providers for booking and tracking, and automation platforms for everything else. Tell us what you run in the demo.",
   },
   {
     q: "How do I get started?",
@@ -108,7 +119,21 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <SlimCta />
+      <YieldProof />
+
+      <SlimCta
+        title="Watch a quote price itself."
+        sub="Thirty minutes on your materials, your sheet sizes and your prices. No prep required."
+      />
+
+      {/* The three products */}
+      <div id="products" className="scroll-mt-16">
+        <ProductStack />
+      </div>
+
+      <Comparison />
+
+      <Integrations />
 
       {/* Proof - built by people who have run a factory. Editorial split:
           documentary photograph left, the claim right. The case-study film
@@ -150,11 +175,6 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* The three products */}
-      <div id="products" className="scroll-mt-16">
-        <ProductStack />
-      </div>
-
       {/* FAQ */}
       <Section surface="card">
         <Faq
@@ -163,10 +183,7 @@ export default function HomePage() {
         />
       </Section>
 
-      <SlimCta
-        title="Watch a quote price itself."
-        sub="Thirty minutes, your materials, your prices. No prep required."
-      />
+      <SlimCta />
     </>
   );
 }

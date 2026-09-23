@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import { Container } from "@/components/marketing/Container";
 
 type SectionProps = {
-  surface?: "cream" | "card" | "dark";
+  surface?: "cream" | "card" | "gray" | "dark";
   className?: string;
   containerClassName?: string;
   id?: string;
@@ -17,6 +17,7 @@ type SectionProps = {
 const surfaceClass = {
   cream: "surface-cream border-t border-border",
   card: "surface-cream border-t border-border",
+  gray: "surface-gray border-t border-border",
   dark: "surface-dark",
 } as const;
 

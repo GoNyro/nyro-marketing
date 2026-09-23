@@ -24,6 +24,13 @@ export function GET() {
 - The drawing on the quote is the drawing the machine cuts. Nothing is re-drawn or re-typed between systems.
 - Prices are always current: a retailer's quote carries the fabricator's current trade price, and approval locks the price on the order.
 - One platform under all three products, so a fabricator moves from the Customer Portal to the Fabrication Platform without moving anything, and a store quote becomes a factory order without an integration.
+- Every quote is nested on the fabricator's real sheet sizes as it's drawn (blade, grain and offcut rules), in microseconds, and material is charged on what the job consumes: a quarter, a half or a whole sheet. Checked against 10,832 real factory cutting runs from a commercial optimiser: the same sheet count more than nine times in ten, 99.4% on one- and two-piece jobs, and under-priced on only 0.1% of jobs.
+- Customer and staff work on the same quote. A customer drafts and submits for review; staff approve, send back, or take it over and send it back priced; either side can hand it back. Approval creates the order automatically with the price locked.
+- Laminate priced like laminate: edge tape matched to the decor, substrate following the thickness, rolled edges priced as rolled edges, grained decors never rotated on the sheet, and face and board nested separately. Stone, laminate, solid surface and timber can sit in the same job.
+- Every price is explained rule by rule, so staff and customers can see why a quote costs what it does.
+- Every quote and order has its own conversation. Emails go out under the business's name and customer replies land in the job; internal notes stay internal; drawing, seam, colour, site-ready and install sign-offs are one click from the app or the email and recorded against the exact version. Staff groups, direct messages and a chat per customer account replace WhatsApp groups and email chains.
+- Integrations: accounting software (invoices out, payments back), email that works with any inbox plus text messages, kitchen design software imports, existing production software, CNC machine programs, material suppliers (ranges, prices, purchase orders), freight providers (booking and tracking) and automation platforms.
+- One system, not a stack: quoting, layout, production, messages, delivery, invoicing and accounts in one place instead of six to eight separate tools.
 - Built by people who have run a benchtop factory in New Zealand, and proven on a real factory floor before being offered to the industry.
 
 ## Navigation

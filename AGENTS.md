@@ -75,7 +75,13 @@ light sections, one sparing accent, realistic product-UI mockups.
 - Type: one grotesque voice - Archivo at medium weight, tight, sentence case
   with a full stop. Body Instrument Sans; IBM Plex Mono for tiny technical
   labels (`.label-mono`), always muted.
-- Patterns: `FeatureRows` (hairline rows, never icon-card grids), `SlimCta`
+- Patterns: `FeatureRows` (hairline rows, never icon-card grids; past
+  four rows, split into `FeatureGroup`s with a mono label and short heading),
+  `YieldProof` (dark band of the nesting engine's backtest figures - sourced,
+  don't add numbers without a source), `Comparison` (head-to-head rows: "the
+  usual stack" muted, Nyro in a raised ink column - no competitor named),
+  `Integrations` (dark hub: categories wired into the glyph as "one job
+  record" - by category only, never name an integration partner), `SlimCta`
   (statement left, one pill right - never a billboard band), `TabStrip`,
   `ProductStack` (dark, side menu + iso cubes), `AppWindow` +
   `QuotesTable`/`CanvasScreen` (pixel-realistic mockups - the credibility

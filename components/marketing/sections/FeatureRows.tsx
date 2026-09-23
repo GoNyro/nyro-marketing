@@ -56,3 +56,32 @@ export function FeatureRows({
     </div>
   );
 }
+
+/**
+ * A titled run of FeatureRows. Long feature lists are split into groups of
+ * three or four so the strongest rows don't get lost mid-scroll: a mono
+ * label, a short heading, then the rows.
+ */
+export function FeatureGroup({
+  label,
+  title,
+  rows,
+  className,
+  children,
+}: {
+  label: string;
+  title: string;
+  rows: FeatureRow[];
+  className?: string;
+  /** Rendered after the rows, inside the group (e.g. a proof table). */
+  children?: React.ReactNode;
+}) {
+  return (
+    <div className={cn("mt-20 first:mt-16 md:mt-24", className)}>
+      <p className="label-mono text-[0.65rem] text-muted-foreground">{label}</p>
+      <h3 className="display-sm mt-3 max-w-xl text-balance">{title}</h3>
+      <FeatureRows rows={rows} className="mt-8" />
+      {children}
+    </div>
+  );
+}

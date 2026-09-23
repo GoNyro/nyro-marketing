@@ -2,6 +2,10 @@ import {
   BadgeDollarSign,
   BookOpen,
   FileCheck2,
+  Layers,
+  MessagesSquare,
+  Receipt,
+  Repeat2,
   Plug,
   Scissors,
   SlidersHorizontal,
@@ -15,8 +19,10 @@ import { Section } from "@/components/marketing/primitives/Section";
 import { BookCta } from "@/components/marketing/primitives/BookCta";
 import { AppWindow } from "@/components/marketing/mockups/AppWindow";
 import { CanvasScreen } from "@/components/marketing/mockups/CanvasScreen";
-import { FeatureRows, type FeatureRow } from "@/components/marketing/sections/FeatureRows";
+import { FeatureGroup, type FeatureRow } from "@/components/marketing/sections/FeatureRows";
 import { SlimCta } from "@/components/marketing/sections/SlimCta";
+import { YieldProof } from "@/components/marketing/sections/YieldProof";
+import { Integrations } from "@/components/marketing/sections/Integrations";
 import {
   Faq,
   faqItemsToSchema,
@@ -30,15 +36,7 @@ export const metadata = buildMetadata({
   path: "/customer",
 });
 
-const ROWS: FeatureRow[] = [
-  {
-    icon: BookOpen,
-    title: "Your catalog,\nshared your way",
-    lead: "Every customer sees exactly the range you choose for them.",
-    body: [
-      "Load your materials, thicknesses, edge profiles, cutouts and joins once. Then share the full range with most customers and a hand-picked list with the accounts that need one. A contracted customer only ever sees what's in their contract.",
-    ],
-  },
+const QUOTING_ROWS: FeatureRow[] = [
   {
     icon: BadgeDollarSign,
     title: "Your prices,\nper customer",
@@ -53,7 +51,43 @@ const ROWS: FeatureRow[] = [
     lead: "Every quote is nested the moment it's drawn, so a small job is never charged for a full sheet.",
     body: [
       "As your customer draws, Nyro lays their pieces out on your sheet sizes, with your blade width and your offcut rules, and prices the material on what the job really consumes: a quarter, a half or a full sheet. Nobody on your team runs an optimiser, and the customer never waits for a number.",
-      "The nesting engine was built on more than 300,000 real quotes and checked against ten thousand factory cutting runs before it priced a single one of yours. It matches a commercial optimiser on nine jobs in ten and errs on the side of your margin on the rest.",
+    ],
+  },
+  {
+    icon: Layers,
+    title: "Laminate, priced\nlike laminate",
+    lead: "Edge tape, substrate and grain, all in the price.",
+    body: [
+      "Most benchtop software is built for stone, with laminate bolted on. Nyro prices laminate the way a laminate shop actually makes it. Edge tape is matched to the decor, the substrate follows the thickness, and rolled edges are priced as rolled edges.",
+      "Grained decors are never turned on the sheet, and the board underneath is nested separately from the face, so both are charged on what the job really uses.",
+    ],
+  },
+  {
+    icon: Repeat2,
+    title: "One quote,\npassed back and forth",
+    lead: "Your customer starts it, your team finishes it. Or the other way round.",
+    body: [
+      "A customer drafts the job and submits it for review. Your estimator takes it over, adjusts the seam or the edge, and sends it back priced. The customer can take it back to tweak and resubmit. Nyro always knows who holds the quote: whoever holds it edits, everyone else reviews, and nothing is ever re-keyed.",
+      "Quotes can't be sent with anything missing, prices lock when a quote is sent, and approval makes the order automatically. Nobody converts anything.",
+    ],
+  },
+  {
+    icon: Receipt,
+    title: "Every price,\nexplained",
+    lead: "Open any quote and see which rule produced every dollar.",
+    body: [
+      "Nyro shows the working behind each price, line by line: the material and the part of the sheet it used, the machining, the edge, the cutouts, the delivery zone, the customer's price level. When a customer asks why, or your estimator wonders whether a rule is right, the answer is one click away.",
+    ],
+  },
+];
+
+const CONTROL_ROWS: FeatureRow[] = [
+  {
+    icon: BookOpen,
+    title: "Your catalog,\nshared your way",
+    lead: "Every customer sees exactly the range you choose for them.",
+    body: [
+      "Load your materials, thicknesses, edge profiles, cutouts and joins once. Then share the full range with most customers and a hand-picked list with the accounts that need one. A contracted customer only ever sees what's in their contract.",
     ],
   },
   {
@@ -72,6 +106,18 @@ const ROWS: FeatureRow[] = [
       "Nothing goes to the factory without your say-so. Customers approve with a link, no login and no paperwork, and watch the job move from quoted to approved to in production to ready without ringing the front desk.",
     ],
   },
+];
+
+const HANDOVER_ROWS: FeatureRow[] = [
+  {
+    icon: MessagesSquare,
+    title: "Every conversation,\non the job",
+    lead: "The questions, the sign-offs and the \"can you just\" all live with the quote.",
+    body: [
+      "Each quote carries its own conversation into the order, with drawings, photos and files attached. Customers reply from their own inbox and the reply lands in the job, threaded under the job number. Your team talks privately in internal notes customers never see, and a separate chat per customer account covers price lists and availability.",
+      "Drawing, seam, colour and site-ready approvals are one click from the app or the email, recorded against the exact version with a name and a time. When there's a dispute about a seam, the answer is on the job.",
+    ],
+  },
   {
     icon: Truck,
     title: "Delivery,\npriced in",
@@ -85,7 +131,7 @@ const ROWS: FeatureRow[] = [
     title: "Works with the\nsystem you run today",
     lead: "Approved jobs hand over to your production software as machine-ready files.",
     body: [
-      "The shape the customer drew goes to your existing production system exactly as drawn, as DXF and CNC-ready files. No re-drawing, no transcription errors. Production, stock and invoicing stay where they are today. The portal fixes the front of the business.",
+      "The shape the customer drew goes to your existing production system exactly as drawn: straight into the production software you run, or as DXF and CNC-ready files. No re-drawing, no transcription errors. Production, stock and invoicing stay where they are today. The portal fixes the front of the business.",
     ],
   },
 ];
@@ -102,6 +148,14 @@ const FAQS: FaqItem[] = [
   {
     q: "Do I have to nest each quote before it can be priced?",
     a: "No. Nesting runs inside the price. When a customer draws, their pieces are laid out on your sheet sizes with your blade and offcut rules, and the material line reflects the fraction of a sheet the job uses. Batching jobs across customers and reusing remnants stay yours as margin. The customer is only ever priced on their own job.",
+  },
+  {
+    q: "Can my team take over a quote a customer started?",
+    a: "Yes. When a customer submits a quote for review, your staff can approve it, send it back for changes, or take it over and finish it themselves. When they send it back, the customer approves with one click. Either side can hand the quote back at any point, and only whoever holds it can edit.",
+  },
+  {
+    q: "Do customer emails end up in the job?",
+    a: "Yes. Emails go out under your name, and when a customer replies from their own inbox the reply lands in the job's conversation, attachments included. You can keep your existing quotes@ address and forward it in. Anything that doesn't match a job goes to a triage queue where it becomes a new enquiry or a draft quote.",
   },
   {
     q: "Can I limit what a customer is able to draw?",
@@ -164,7 +218,7 @@ export default function CustomerPortalPage() {
         </Container>
       </section>
 
-      {/* What's included - editorial rows */}
+      {/* What's included - editorial rows, in three groups */}
       <section id="included" className="surface-gray scroll-mt-16 border-t border-border">
         <Container className="py-20 md:py-28">
           <h2 className="display-md max-w-2xl text-balance">
@@ -175,17 +229,43 @@ export default function CustomerPortalPage() {
             approved order, and hands production to the system you already
             trust.
           </p>
-          <FeatureRows rows={ROWS} className="mt-16" />
+          <FeatureGroup
+            label="01 · Quoting"
+            title="A real price while they draw."
+            rows={QUOTING_ROWS}
+          />
         </Container>
       </section>
 
+      <YieldProof />
+
       <SlimCta
-        title="Start with two accounts."
-        sub="Roll the portal out to the customers who fill your quoting inbox first."
+        title="Watch your prices nest themselves."
+        sub="Thirty minutes on your sheet sizes, your blade and your offcut rules."
+      />
+
+      <section className="surface-gray border-t border-border">
+        <Container className="pb-20 md:pb-28">
+          <FeatureGroup
+            label="02 · Control"
+            title="You decide what every customer sees."
+            rows={CONTROL_ROWS}
+          />
+          <FeatureGroup
+            label="03 · Handover"
+            title="From approved quote to your factory door."
+            rows={HANDOVER_ROWS}
+          />
+        </Container>
+      </section>
+
+      <Integrations
+        groups={["design", "production", "messages", "accounting", "automation"]}
+        sub="The portal fixes the front of the business and hands everything else to the systems you already trust: your production software, your inbox and your accounts."
       />
 
       {/* FAQ */}
-      <Section surface="card">
+      <Section surface="gray">
         <Faq
           items={FAQS}
           sub="What fabricators ask before putting quoting in their customers' hands."
@@ -193,8 +273,8 @@ export default function CustomerPortalPage() {
       </Section>
 
       <SlimCta
-        title="See it on your materials."
-        sub="We load a sample catalog and walk the portal exactly as your biggest account would see it."
+        title="Start with two accounts."
+        sub="Roll the portal out to the customers who fill your quoting inbox first. We'll load a sample catalog and walk it as your biggest account would see it."
       />
     </>
   );

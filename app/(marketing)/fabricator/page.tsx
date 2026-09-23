@@ -2,7 +2,10 @@ import {
   Boxes,
   Cpu,
   Factory,
+  Layers,
   LineChart,
+  MessagesSquare,
+  Repeat2,
   TabletSmartphone,
   Truck,
 } from "lucide-react";
@@ -14,8 +17,10 @@ import { AppWindow } from "@/components/marketing/mockups/AppWindow";
 import { QuotesTable } from "@/components/marketing/mockups/QuotesTable";
 import { Section } from "@/components/marketing/primitives/Section";
 import { BookCta } from "@/components/marketing/primitives/BookCta";
-import { FeatureRows, type FeatureRow } from "@/components/marketing/sections/FeatureRows";
+import { FeatureGroup, type FeatureRow } from "@/components/marketing/sections/FeatureRows";
 import { SlimCta } from "@/components/marketing/sections/SlimCta";
+import { Comparison } from "@/components/marketing/sections/Comparison";
+import { Integrations } from "@/components/marketing/sections/Integrations";
 import {
   Faq,
   faqItemsToSchema,
@@ -36,7 +41,7 @@ const LIFECYCLE = [
     step: "01",
     title: "Quote",
     blurb:
-      "Staff quote on the same drawing tools your customers use in the portal. Same catalog, same pricing, whoever draws it.",
+      "Staff and customers quote on the same drawing tools and hand the same quote back and forth. Every quote is nested and priced as it's drawn.",
   },
   {
     step: "02",
@@ -64,7 +69,35 @@ const LIFECYCLE = [
   },
 ] as const;
 
-const MODULE_ROWS: FeatureRow[] = [
+const OFFICE_ROWS: FeatureRow[] = [
+  {
+    icon: Repeat2,
+    title: "Staff and customers,\non one quote",
+    lead: "Whoever holds the quote edits it. Everyone else reviews.",
+    body: [
+      "Customers draft their own jobs and submit them for review. Your estimator approves, sends back for changes, or takes the quote over, finishes it and sends it back priced. Every price shows its working, rule by rule, so review takes minutes. Approval makes the order automatically, with the price, the drawing and the nest locked.",
+    ],
+  },
+  {
+    icon: MessagesSquare,
+    title: "Conversations\n& approvals",
+    lead: "One conversation per job, from the first sketch to the install.",
+    body: [
+      "Customer messages, internal notes, photos and sign-offs live on the job, not in WhatsApp groups and personal inboxes. Emails go out under your name and replies land back in the job. Staff groups like Workshop and Install team, direct messages and a chat per customer account cover everything else, with @mentions and live links to any quote or order.",
+      "Drawing, seam, slab colour, site-ready and install sign-offs are one click from the app or the email, recorded against the exact version. Nothing can be edited away, so the record settles the dispute.",
+    ],
+  },
+  {
+    icon: LineChart,
+    title: "Invoicing\n& reporting",
+    lead: "The numbers a fabricator actually argues about.",
+    body: [
+      "Invoices are raised from the order and go straight to your accounting software, and payments come back so orders show as paid. Reports cover margin, remakes and lead time, by material, by customer and by job type.",
+    ],
+  },
+];
+
+const FACTORY_ROWS: FeatureRow[] = [
   {
     icon: Factory,
     title: "Production queue\n& scheduling",
@@ -78,7 +111,15 @@ const MODULE_ROWS: FeatureRow[] = [
     title: "Programs for\nyour machines",
     lead: "The approved drawing becomes the machine program.",
     body: [
-      "Nyro writes the programs for your CNC machines directly from the drawing the customer approved, and lays pieces out on each sheet to get the most from every slab, offcuts included. Biesse, SCM, MasterWood, WoodWop, Anderson and FMC controllers are supported.",
+      "Nyro writes the programs for your CNC machines directly from the drawing the customer approved, sheet by sheet from the same nest the job was priced on, offcuts included. Biesse, SCM, MasterWood, WoodWop, Anderson and FMC controllers are supported.",
+    ],
+  },
+  {
+    icon: Layers,
+    title: "Laminate and stone,\none system",
+    lead: "Built on a working laminate shop.",
+    body: [
+      "Face and board are nested and cut separately, grain direction is respected on every sheet, and edge-tape decor is matched on the job, so the floor never has to work it out. Stone, laminate, solid surface and timber can sit in the same job.",
     ],
   },
   {
@@ -102,15 +143,7 @@ const MODULE_ROWS: FeatureRow[] = [
     title: "Delivery\n& dispatch",
     lead: "The last mile handled like the first.",
     body: [
-      "Delivery zones and rates price into the quote. Finished tops go into runs, customers are notified when it's on the way, and the driver records proof of delivery against the order.",
-    ],
-  },
-  {
-    icon: LineChart,
-    title: "Invoicing\n& reporting",
-    lead: "The numbers a fabricator actually argues about.",
-    body: [
-      "Invoices go to your accounting system so the office doesn't key them twice, and payments come back so orders show as paid. Reports cover margin, remakes and lead time, by material, by customer and by job type.",
+      "Delivery zones, pallets and rates price into the quote. Book your freight provider from the order, or plan runs for your own trucks. Customers get the tracking link and delivery date, and the driver records a proof-of-delivery photo against the order.",
     ],
   },
 ];
@@ -130,7 +163,11 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "Does it connect to our accounting system?",
-    a: "Yes. Invoices and customers go to your accounting system and payment status comes back, so nobody keys an invoice twice. Tell us what you use in the demo.",
+    a: "Yes. Invoices and customers go to your accounting software and payment status comes back, so nobody keys an invoice twice. Tell us what you use in the demo.",
+  },
+  {
+    q: "Can we get rid of the WhatsApp groups?",
+    a: "Yes. Every job has its own conversation, staff have direct messages and named groups, and each customer account has a chat. Emails to and from customers land in the job, internal notes stay internal, and approvals are recorded against the exact drawing version. Notifications reach staff in the app, on their phone and by email, with quiet hours.",
   },
   {
     q: "What happens on the factory floor?",
@@ -218,7 +255,16 @@ export default function FabricatorPage() {
             through your machines and out the door. No other production
             software required.
           </p>
-          <FeatureRows rows={MODULE_ROWS} className="mt-16" />
+          <FeatureGroup
+            label="01 · Office"
+            title="Quotes, conversations and the numbers."
+            rows={OFFICE_ROWS}
+          />
+          <FeatureGroup
+            label="02 · Factory"
+            title="From the queue to the delivery truck."
+            rows={FACTORY_ROWS}
+          />
         </Container>
       </section>
 
@@ -228,11 +274,15 @@ export default function FabricatorPage() {
         label="Talk to us"
       />
 
+      <Comparison />
+
+      <Integrations groups={["accounting", "machines", "suppliers", "freight", "messages", "design"]} />
+
       {/* Production queue and floor-tablet screens return here once the
           platform has them to replicate. Until then the section is hidden. */}
 
       {/* FAQ */}
-      <Section surface="card">
+      <Section surface="gray">
         <Faq
           items={FAQS}
           sub="What owners and production managers ask about running the factory on Nyro."

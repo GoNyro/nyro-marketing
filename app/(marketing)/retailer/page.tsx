@@ -2,9 +2,11 @@ import {
   ChartBar,
   Check,
   Eye,
+  MessagesSquare,
   Minus,
   Palette,
   Percent,
+  Plug,
   Store,
   Truck,
   Users,
@@ -16,7 +18,7 @@ import { Container } from "@/components/marketing/Container";
 import { Section } from "@/components/marketing/primitives/Section";
 import { BookCta } from "@/components/marketing/primitives/BookCta";
 import { Reveal } from "@/components/marketing/primitives/Reveal";
-import { FeatureRows, type FeatureRow } from "@/components/marketing/sections/FeatureRows";
+import { FeatureGroup, type FeatureRow } from "@/components/marketing/sections/FeatureRows";
 import { SlimCta } from "@/components/marketing/sections/SlimCta";
 import {
   Faq,
@@ -67,7 +69,7 @@ const FLOW = [
   },
 ] as const;
 
-const ROWS: FeatureRow[] = [
+const SELLING_ROWS: FeatureRow[] = [
   {
     icon: Store,
     title: "Quote in store,\nwith the customer",
@@ -84,6 +86,9 @@ const ROWS: FeatureRow[] = [
       "Every fabricator on Nyro gives you a trade price. You decide what goes on top: one margin for everything, or a different one per material and product. Quotes keep the margin they were written with, so a change today never moves a price you've already given.",
     ],
   },
+];
+
+const BRAND_ROWS: FeatureRow[] = [
   {
     icon: Palette,
     title: "White-label,\nquote to delivery",
@@ -101,6 +106,17 @@ const ROWS: FeatureRow[] = [
       "Your customers approve their quote, track their order and message you through a link you send them. No account, no password. The fabricator gets the delivery address they need to ship, and nothing more unless you choose to share it.",
     ],
   },
+];
+
+const RUNNING_ROWS: FeatureRow[] = [
+  {
+    icon: MessagesSquare,
+    title: "Every conversation,\non the job",
+    lead: "Your customer talks to you. You talk to the fabricator. Nobody crosses wires.",
+    body: [
+      "Each job carries its own conversation. Your customer's messages and email replies come to your store under your brand, and your conversation with the fabricator about the same job sits alongside it, where your customer can't see it. Colour, seam and site-ready approvals are one click for your customer, recorded against the exact drawing.",
+    ],
+  },
   {
     icon: Truck,
     title: "Deliveries\nin view",
@@ -115,6 +131,14 @@ const ROWS: FeatureRow[] = [
     lead: "What's selling, where, and which fabricators deliver.",
     body: [
       "Most popular materials, quote-to-order conversion by store, order volume by region, and how quickly each fabricator accepts and delivers. Manage supplier relationships and negotiate trade prices on evidence.",
+    ],
+  },
+  {
+    icon: Plug,
+    title: "Connected to\nyour accounts",
+    lead: "Sales go to your accounting software. Email goes out from your name.",
+    body: [
+      "Customer invoices go straight to your accounting software and payments come back, so the store never keys a sale twice. Every email your customer gets comes from your business, and their replies land back in the job.",
     ],
   },
 ];
@@ -257,7 +281,70 @@ export default function RetailerPage() {
             The Retailer Platform gives your stores one way to quote, sell and
             track benchtops, whichever fabricator makes them.
           </p>
-          <FeatureRows rows={ROWS} className="mt-16" />
+          <FeatureGroup
+            label="01 · Selling"
+            title="Quote it before they leave the store."
+            rows={SELLING_ROWS}
+          />
+          <FeatureGroup
+            label="02 · Your brand"
+            title="Your name on everything. Your numbers stay yours."
+            rows={BRAND_ROWS}
+          >
+            <div className="border-t border-border pt-10 md:pt-14">
+              <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+                <div className="min-w-0 lg:col-span-5">
+                  <h4 className="display-sm text-balance">
+                    Both sides see exactly what they should.
+                  </h4>
+                  <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
+                    Commercial terms stay commercial. Nyro decides who sees which
+                    number, so the partnership doesn&apos;t depend on anyone being
+                    polite.
+                  </p>
+                </div>
+                <Reveal className="min-w-0 lg:col-span-7">
+                  <div className="overflow-x-auto rounded-xl bg-card shadow-[0_16px_48px_-24px_rgba(0,0,0,0.25)] ring-1 ring-black/5">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead className="min-w-56">What</TableHead>
+                          <TableHead>You see</TableHead>
+                          <TableHead>Fabricator sees</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {VISIBILITY_ROWS.map((row) => (
+                          <TableRow key={row.item}>
+                            <TableCell className="whitespace-normal font-medium text-foreground/90">
+                              {row.item}
+                            </TableCell>
+                            <TableCell>
+                              <VisibilityCell
+                                value={row.retailer}
+                                note={row.retailer === "partial" ? row.note : undefined}
+                              />
+                            </TableCell>
+                            <TableCell>
+                              <VisibilityCell
+                                value={row.fabricator}
+                                note={row.fabricator === "partial" ? row.note : undefined}
+                              />
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                </Reveal>
+              </div>
+            </div>
+          </FeatureGroup>
+          <FeatureGroup
+            label="03 · Running it"
+            title="Every job in view, after the sale."
+            rows={RUNNING_ROWS}
+          />
         </Container>
       </section>
 
@@ -267,60 +354,8 @@ export default function RetailerPage() {
         label="Book a demo"
       />
 
-      {/* Who sees what */}
-      <section className="surface-gray border-t border-border">
-        <Container className="py-20 md:py-28">
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <h2 className="display-md text-balance">
-                Both sides see exactly what they should.
-              </h2>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
-                Commercial terms stay commercial. Nyro decides who sees which
-                number, so the partnership doesn&apos;t depend on anyone being
-                polite.
-              </p>
-            </div>
-            <Reveal className="lg:col-span-7">
-              <div className="overflow-x-auto rounded-xl bg-card shadow-[0_16px_48px_-24px_rgba(0,0,0,0.25)] ring-1 ring-black/5">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead className="min-w-56">What</TableHead>
-                      <TableHead>You see</TableHead>
-                      <TableHead>Fabricator sees</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {VISIBILITY_ROWS.map((row) => (
-                      <TableRow key={row.item}>
-                        <TableCell className="whitespace-normal font-medium text-foreground/90">
-                          {row.item}
-                        </TableCell>
-                        <TableCell>
-                          <VisibilityCell
-                            value={row.retailer}
-                            note={row.retailer === "partial" ? row.note : undefined}
-                          />
-                        </TableCell>
-                        <TableCell>
-                          <VisibilityCell
-                            value={row.fabricator}
-                            note={row.fabricator === "partial" ? row.note : undefined}
-                          />
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            </Reveal>
-          </div>
-        </Container>
-      </section>
-
       {/* FAQ */}
-      <Section surface="card">
+      <Section surface="gray">
         <Faq
           items={FAQS}
           sub="What retail teams ask about quoting into a network of fabricators."
