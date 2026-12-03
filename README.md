@@ -30,7 +30,9 @@ pnpm typecheck  # tsc --noEmit
 ## Environment
 
 - `NEXT_PUBLIC_SITE_URL` — canonical marketing origin. Defaults to
-  `https://gonyro.com`. Set on the host.
+  `https://www.gonyro.com`, the origin the apex redirects to. Leave it unset
+  on the host, or set it to that same value: a canonical that redirects splits
+  Google's view of the site.
 - `NEXT_PUBLIC_GA_ID` — optional GA4 override. Vercel production deploys load
   the measurement ID committed in `lib/analytics.ts`; leave this unset.
 - `NEXT_PUBLIC_HUBSPOT_PORTAL_ID` — HubSpot tracking + cookie banner.
