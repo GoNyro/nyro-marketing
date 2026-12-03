@@ -1,12 +1,16 @@
 export const siteConfig = {
   name: "Nyro",
   shortName: "Nyro",
-  // Canonical marketing URL. The apex serves marketing; the platform app sits
-  // on the app. subdomain and each tenant gets its own subdomain
+  // Canonical marketing URL: the origin the site is actually served from.
+  // gonyro.com redirects (308) to www.gonyro.com at the edge, so the
+  // canonical, sitemap, robots and schema @ids must all name www - a canonical
+  // that redirects tells Google two different addresses are the real page.
+  // If the edge redirect ever flips to the apex, flip this with it. The
+  // platform app sits on app. and each tenant on its own subdomain
   // (acmestone.gonyro.com). Overridable via env. Trailing slash stripped
   // at the source so every consumer (schema @id builders, OG URLs, sitemap)
   // concatenates against a clean origin.
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://gonyro.com").replace(
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.gonyro.com").replace(
     /\/$/,
     "",
   ),
